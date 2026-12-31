@@ -1,0 +1,1225 @@
+.scene {
+  position: absolute;
+  inset: 0;
+  perspective: 1600px;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scene:active {
+  cursor: grabbing;
+}
+.camera,
+.model,
+.layer,
+.plate,
+.edge {
+  position: absolute;
+  transform-style: preserve-3d;
+}
+.camera {
+  top: 49%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  transform: scale(var(--size, 1));
+}
+.model,
+.layer {
+  width: 234.4px;
+  height: 460.8px;
+  left: -117.2px;
+  top: -230.4px;
+}
+.layer {
+  left: 0;
+  top: 0;
+  transition: transform 0.65s cubic-bezier(0.22, 0.75, 0.2, 1);
+}
+.model {
+  transform: rotateZ(8deg) rotateX(8deg) rotateY(24deg);
+}
+.model.ease {
+  transition: transform 0.55s ease;
+}
+.shadow {
+  position: absolute;
+  width: 27%;
+  height: 4%;
+  top: 87%;
+  left: 38%;
+  background: #030703;
+  filter: blur(12px);
+  opacity: 0.55;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.plate {
+  inset: 0;
+  border-radius: 34px;
+  backface-visibility: hidden;
+}
+.edge {
+  top: 50%;
+  left: 50%;
+  transform-origin: center;
+  backface-visibility: visible;
+}
+.glassedge {
+  background: linear-gradient(#6b706f, #181a1a 22%, #090b0b 64%, #666b67);
+}
+.steel {
+  --s: rgb(var(--steel) var(--steel) var(--steel));
+  background: linear-gradient(
+    to bottom,
+    #e7e9e5 0%,
+    #676c69 4%,
+    #b9bcb9 11%,
+    var(--s) 27%,
+    var(--s) 74%,
+    #c9ccc8 92%,
+    #515451 97%,
+    #e3e5e0
+  );
+  box-shadow:
+    inset 0 2px #151715,
+    inset 0 -2px #242725;
+}
+.glass,
+.backglass {
+  background: linear-gradient(
+    124deg,
+    #232526 0%,
+    #101112 31%,
+    #090a0b 61%,
+    #171819 100%
+  );
+  border: 1.5px solid #828582;
+  box-shadow:
+    inset 0 0 0 1.1px #040505,
+    inset 0 0 0 2.2px #373938;
+}
+.glassshine {
+  position: absolute;
+  inset: 2px;
+  pointer-events: none;
+  border-radius: 32px;
+  background: linear-gradient(124deg, #d8e2f310, transparent 46%);
+}
+.selfie,
+.backlens,
+.camglobe {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 43% 37%,
+    #697dba 0%,
+    #142842 14%,
+    #12213a 27%,
+    #050911 45%,
+    #343942 49%,
+    #0a0c10 68%,
+    #505458
+  );
+  box-shadow: 0 0 0 1px #0c0d0e;
+}
+.selfie {
+  width: 9px;
+  height: 9px;
+  left: 68px;
+  top: 36px;
+}
+.sensor {
+  position: absolute;
+  left: 107px;
+  top: 19px;
+  width: 22px;
+  height: 4px;
+  background: #1e2022;
+  border-radius: 5px;
+}
+.earpiece {
+  position: absolute;
+  left: 95px;
+  top: 34px;
+  width: 44px;
+  height: 8px;
+  border-radius: 6px;
+  border: 1px solid #080909;
+  background: repeating-linear-gradient(
+    90deg,
+    #353739 0 1px,
+    #161718 1px 2.5px
+  );
+  box-shadow:
+    0 1px 1px #787b79,
+    inset 0 2px 2px #080909;
+}
+.physicalhome {
+  position: absolute;
+  left: calc(50% - 22px);
+  bottom: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #030403;
+  background: linear-gradient(145deg, #111213 12%, #171819 55%, #434544);
+  box-shadow:
+    inset 0 -1px 1px #70726e,
+    0 0 0 1px #202220;
+  display: grid;
+  place-items: center;
+}
+.physicalhome b {
+  width: 14px;
+  height: 14px;
+  border: 1.4px solid #b8bab6;
+  border-radius: 3px;
+}
+.sim,
+.seam,
+.jack,
+.mic,
+.grille,
+.screw,
+.port,
+.physicalpower,
+.mute,
+.volume {
+  position: absolute;
+  display: block;
+}
+.seam {
+  width: 4px;
+  top: 0;
+  bottom: 0;
+  background: #282c29;
+  border-inline: 1px solid #666b65;
+}
+.s1 {
+  left: 4%;
+}
+.s2 {
+  right: 4%;
+}
+.sim {
+  width: 68px;
+  height: 11px;
+  top: 7px;
+  left: 39%;
+  border: 1px solid #666966;
+  border-radius: 4px;
+}
+.sim:after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #414441;
+  right: 4px;
+  top: 3px;
+  border-radius: 50%;
+}
+.mute,
+.volume,
+.physicalpower {
+  background: linear-gradient(180deg, #edf0ed, #b7bab8 55%, #747773);
+  box-shadow:
+    0 1px 2px #262825,
+    inset 0 0 0 1px #8b908c;
+}
+.mute {
+  width: 22px;
+  height: 7px;
+  border-radius: 3px;
+  right: 6%;
+  top: 8px;
+  border-top: 2px solid #302d26;
+}
+.volume {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  color: #575b58;
+  text-align: center;
+  font: 12px/16px Arial;
+  top: 5px;
+  cursor: pointer;
+  transform: rotate(90deg);
+}
+.vplus {
+  right: 17%;
+}
+.vminus {
+  right: 26%;
+}
+.physicalpower {
+  right: 6%;
+  top: 5px;
+  width: 31px;
+  height: 11px;
+  border-radius: 4px;
+}
+.jack {
+  border-radius: 50%;
+  width: 14px;
+  height: 14px;
+  top: 5px;
+  left: 3%;
+  background: radial-gradient(
+    #0c0d0c 45%,
+    #515551 65%,
+    #171917 76%,
+    #d4d7d3 88%
+  );
+}
+.mic {
+  width: 3px;
+  height: 3px;
+  background: #272927;
+  left: 16%;
+  top: 10px;
+  border-radius: 50%;
+}
+.port {
+  width: 66px;
+  height: 13px;
+  border-radius: 3px;
+  left: calc(50% - 33px);
+  top: 6px;
+  background: linear-gradient(#1c201d, #070807 50%, #898e88 55%, #171a17 78%);
+  border: 1px solid #606660;
+}
+.grille {
+  width: 23px;
+  height: 9px;
+  background: radial-gradient(#181a18 1px, #747874 1.5px);
+  background-size: 3px 3px;
+  border-radius: 4px;
+  top: 8px;
+}
+.leftg {
+  left: 1%;
+}
+.rightg {
+  right: 1%;
+}
+.screw {
+  width: 5px;
+  height: 5px;
+  top: 10px;
+  background: #575b57;
+  border: 1px solid #929592;
+  border-radius: 50%;
+}
+.sl {
+  left: 23%;
+}
+.sr {
+  right: 23%;
+}
+.backlens {
+  width: 22px;
+  height: 22px;
+  left: 18px;
+  top: 18px;
+  border: 2px solid #757b78;
+}
+.flash {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: 24px;
+  left: 48px;
+  border-radius: 50%;
+  background: radial-gradient(#eee8bd, #c6b982 48%, #65645d 90%);
+}
+.apple {
+  position: absolute;
+  top: 23%;
+  width: 55px;
+  left: calc(50% - 27px);
+  color: #a6aaa7;
+}
+.inscription {
+  position: absolute;
+  bottom: 12%;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font:
+    23px "Helvetica Neue",
+    Arial;
+  color: #b9bdb8;
+}
+.inscription small,
+.inscription b {
+  display: block;
+  font-size: 5px;
+  line-height: 1.4;
+  margin-top: 9px;
+  letter-spacing: 0.4px;
+}
+.inscription b {
+  font-size: 11px;
+}
+.rearinside,
+.lcd-back,
+.innerframe {
+  background: linear-gradient(
+    115deg,
+    #6b706a,
+    #d8dbd5 24%,
+    #a2a69e 51%,
+    #d3d3c9 80%,
+    #787b75
+  );
+  border: 5px solid #42473f;
+  box-shadow: inset 0 0 0 2px #bec2b9;
+}
+.innerfoil {
+  position: absolute;
+  inset: 18px 12px;
+  border: 3px solid #33372f;
+  border-radius: 18px;
+  background: linear-gradient(110deg, #71746c, #ccd0c6);
+}
+.lcd-back i {
+  position: absolute;
+  inset: 48px 9px;
+  border: 3px solid #484c45;
+  border-radius: 3px;
+}
+.lcd-back b,
+.ribbon {
+  position: absolute;
+  background: linear-gradient(90deg, #63401c, #c3974a, #835c25);
+  width: 24px;
+  height: 30px;
+  top: 8px;
+  left: 28px;
+}
+.innerframe {
+  border-width: 6px;
+}
+.frameplate {
+  position: absolute;
+  inset: 24px 14px 35px;
+  border: 2px solid #575e52;
+  border-radius: 9px;
+  background: repeating-linear-gradient(5deg, #a3aaa0 0 1px, #b5bcb0 2px 4px);
+}
+.brace {
+  position: absolute;
+  width: 86%;
+  height: 9px;
+  left: 7%;
+  background: #52594e;
+  border-top: 2px solid #dce0d7;
+}
+.brace.one {
+  top: 13%;
+}
+.brace.two {
+  bottom: 15%;
+}
+.motor {
+  position: absolute;
+  top: 8px;
+  right: 15px;
+  width: 33px;
+  height: 33px;
+  border-radius: 50%;
+  background: radial-gradient(#667064, #b9c0b6 62%, #40463c 64%);
+}
+.speakerblock {
+  position: absolute;
+  bottom: 7px;
+  left: 12px;
+  right: 12px;
+  height: 31px;
+  background: linear-gradient(150deg, #373b34, #151914);
+  border-radius: 6px 8px 18px 18px;
+}
+.carrier {
+  pointer-events: none;
+}
+.battery,
+.board,
+.cam-unit {
+  position: absolute;
+}
+.battery {
+  top: 62px;
+  left: 14px;
+  width: 136px;
+  height: 315px;
+  border-radius: 5px 6px 10px 7px;
+  background: linear-gradient(
+    105deg,
+    #444742 0%,
+    #292c28 5%,
+    #333632 49%,
+    #20231f 95%,
+    #53564e
+  );
+  border: 3px solid #161915;
+  color: #c7ccc2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  box-shadow: inset 0 0 3px #94988c;
+}
+.battery svg {
+  width: 26px;
+  margin-bottom: 17px;
+}
+.battery b {
+  font-size: 8px;
+}
+.battery small {
+  font: 6px/1.7 Arial;
+  text-align: center;
+}
+.battery strong {
+  font-size: 31px;
+  margin-top: 20px;
+}
+.battery em {
+  font-size: 12px;
+  color: inherit;
+}
+.battery i {
+  position: absolute;
+  bottom: 10px;
+  right: -13px;
+  width: 12px;
+  height: 24px;
+  background: #987846;
+}
+.board {
+  right: 15px;
+  top: 42px;
+  width: 52px;
+  height: 321px;
+  background: #293d30;
+  border: 2px solid #111d15;
+  border-radius: 5px 10px 5px 7px;
+  box-shadow: inset 0 0 0 2px #65765a;
+}
+.board:before {
+  content: "";
+  position: absolute;
+  width: 95px;
+  right: 5px;
+  top: -19px;
+  height: 30px;
+  background: linear-gradient(145deg, #526451, #253a2a);
+  border: 2px solid #2f3d2e;
+  border-radius: 6px;
+}
+.shield,
+.processor,
+.connector {
+  position: absolute;
+  left: 12%;
+  width: 76%;
+  background: linear-gradient(145deg, #b3b8b0, #6e776b);
+  border: 1px solid #494e46;
+  border-radius: 3px;
+}
+.chip1 {
+  top: 18px;
+  height: 64px;
+}
+.processor {
+  top: 99px;
+  height: 42px;
+  background: #292c29;
+  color: #cbcec9;
+  text-align: center;
+  font-size: 12px;
+  padding-top: 11px;
+}
+.chip2 {
+  top: 160px;
+  height: 85px;
+}
+.connector {
+  bottom: 8px;
+  height: 29px;
+  background: repeating-linear-gradient(#7d704b 0 2px, #a3976c 3px 4px);
+}
+.contact {
+  position: absolute;
+  width: 4px;
+  height: 3px;
+  background: #c5b88a;
+}
+.cam-unit {
+  left: 17px;
+  top: 15px;
+  width: 35px;
+  height: 36px;
+  border-radius: 5px;
+  background: linear-gradient(130deg, #565951, #181b18);
+  border: 2px solid #6a7168;
+}
+.camglobe {
+  inset: 3px;
+}
+.ribbon {
+  top: 8px;
+  left: 100%;
+  width: 24px;
+  height: 16px;
+}
+.mirrored {
+  transform: scaleX(-1);
+}
+.mirrored.battery {
+  left: auto;
+  right: 14px;
+}
+.mirrored.board {
+  right: auto;
+  left: 15px;
+}
+.mirrored.cam-unit {
+  left: auto;
+  right: 17px;
+}
+.screen {
+  position: absolute;
+  left: 17.4px;
+  top: 79px;
+  width: 197px;
+  height: 295.5px;
+  overflow: hidden;
+  background: #070809;
+  color: white;
+  font-family: "Helvetica Neue", Arial, "PingFang SC", sans-serif;
+  box-shadow:
+    0 0 0 2px #080909,
+    0 0 0 3px #26292a;
+  transform: translateZ(0.1px);
+  cursor: default;
+  touch-action: none;
+}
+.screen button {
+  touch-action: none;
+}
+.ios-locked,
+.ios-home {
+  background-image: var(--wall);
+  background-size: cover;
+}
+.iosstatus {
+  height: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4px;
+  background: #081017ab;
+  color: #f7f8fa;
+  font: bold 6.8px Arial;
+  text-shadow: 0 1px 1px #111;
+}
+.ios-locked .iosstatus span:nth-child(2) {
+  visibility: hidden;
+}
+.locktime {
+  text-align: center;
+  border-top: 1px solid #d1d9dc55;
+  border-bottom: 1px solid #cbd7d75c;
+  background: linear-gradient(
+    #37454eaa,
+    #34444c88 49%,
+    #25364099 51%,
+    #394b55aa
+  );
+  box-shadow: 0 1px 1px #24333c91;
+  text-shadow: 0 -1px 1px #14222b;
+  padding: 2px 0 6px;
+}
+.locktime b {
+  display: block;
+  font:
+    200 47px/1.05 "Helvetica Neue",
+    Arial;
+  color: white;
+  letter-spacing: -2px;
+}
+.locktime small {
+  font-size: 9px;
+  display: block;
+}
+.slidebar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 49px;
+  border-top: 1px solid #d3daddab;
+  background: linear-gradient(
+    #838e9399,
+    #38434ca1 48%,
+    #29353daa 50%,
+    #59636ca6
+  );
+  display: grid;
+  place-items: center;
+}
+.sliderail {
+  position: relative;
+  height: 31px;
+  width: 181px;
+  border-radius: 7px;
+  background: linear-gradient(#14222bd1, #465059c7);
+  box-shadow:
+    inset 0 2px 3px #080f15a1,
+    0 1px #c5cbca88;
+  color: #c3cbd0;
+  text-align: right;
+  padding-right: 21px;
+  font-size: 13px;
+  line-height: 31px;
+  text-shadow: 0 1px 1px #111;
+}
+.thumb {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  height: 27px;
+  width: 43px;
+  border-radius: 5px;
+  border: 1px solid #ced4d6;
+  background: linear-gradient(#fbfbfb, #d5d8db 47%, #b9bfc4 53%, #e8e9e9);
+  box-shadow: 0 1px 2px #222;
+  color: #69757c;
+  font: bold 23px/23px Arial;
+  text-shadow: 0 1px #fff;
+  cursor: ew-resize;
+}
+.ios-home {
+  background-color: #334c5a;
+  background-blend-mode: multiply;
+}
+.appgrid,
+.dock {
+  display: flex;
+  justify-content: flex-start;
+  gap: 9px;
+  padding: 10px 7px;
+}
+.appicon {
+  color: #f9fafb;
+  background: none;
+  font-size: 8px;
+  line-height: 11px;
+  font-weight: bold;
+  text-shadow: 0 1px 2px black;
+  text-align: center;
+  padding: 0;
+  min-width: 36px;
+}
+.appicon i {
+  display: grid;
+  place-items: center;
+  font: 600 27px/1 Arial;
+  margin: auto auto 3px;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 1px #fffa,
+    0 1px 2px #000a;
+  border: 1px solid #0003;
+  color: white;
+}
+.ico-notes {
+  background: linear-gradient(#824a37 17%, #fffbc5 18%, #e3bd58);
+  color: #7e6842 !important;
+}
+.ico-calc {
+  background: linear-gradient(
+    135deg,
+    #6c7c8a,
+    #343c44 52%,
+    #f19621 54%,
+    #df790c
+  );
+}
+.ico-settings {
+  background: linear-gradient(#c6c9cb, #656c75);
+  color: #3a414b !important;
+}
+.ico-phone {
+  background: linear-gradient(#aae96c 0%, #71d84e 45%, #2da522 49%, #52b934);
+}
+.dock {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  justify-content: center;
+  background: linear-gradient(transparent, #bec4c3a6 60%, #5a666d 98%);
+  padding-bottom: 5px;
+}
+.pagebullets {
+  position: absolute;
+  bottom: 59px;
+  width: 100%;
+  text-align: center;
+  font: 6px Arial;
+}
+.bootlogo {
+  width: 50px;
+  position: absolute;
+  top: 41%;
+  left: 37%;
+  color: #ddd;
+}
+.appnav {
+  text-align: center;
+  padding: 5px 0;
+  background: linear-gradient(#b5c4d5, #738ba7 51%, #536f92 52%, #7389a6);
+  font-size: 12px;
+  font-weight: bold;
+  text-shadow: 0 -1px #525e6c;
+  position: relative;
+}
+.appnav button {
+  position: absolute;
+  left: 4px;
+  top: 3px;
+  background: #667e98;
+  border: 1px solid #52677c;
+  border-radius: 4px;
+  height: 21px;
+  line-height: 14px;
+  width: 23px;
+}
+.app-notes textarea {
+  width: 100%;
+  height: calc(100% - 61px);
+  resize: none;
+  border: 0;
+  padding: 9px;
+  background: repeating-linear-gradient(
+    #f5e9b0 0 16px,
+    #bfac80 17px,
+    #f5e9b0 18px
+  );
+  font: 11px/18px Arial;
+  color: #3a3023;
+  outline: 0;
+  user-select: text;
+  touch-action: pan-y;
+}
+.app-notes textarea:disabled {
+  opacity: 0.65;
+}
+.note-status {
+  height: 20px;
+  padding: 2px 7px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #e3d69e;
+  color: #625638;
+  font: 9px/16px Arial;
+  user-select: none;
+}
+.note-status button {
+  display: none;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #796c4e;
+  color: white;
+  font: inherit;
+}
+.note-status[data-state="error"] {
+  background: #e5c1a8;
+  color: #753e31;
+}
+.note-status[data-state="error"] button {
+  display: block;
+}
+.app-settings {
+  background: repeating-linear-gradient(90deg, #bcc6d3 0 3px, #c9d0d9 4px 5px);
+}
+.settingslist {
+  padding: 10px 6px;
+  display: grid;
+  gap: 7px;
+}
+.settingslist > * {
+  font-size: 11px;
+  background: white;
+  color: #283140;
+  border-radius: 5px;
+  padding: 7px;
+  text-align: left;
+}
+.settingslist b {
+  float: right;
+}
+.settingslist input {
+  width: 100%;
+}
+.dialread,
+.calcread {
+  padding: 7px;
+  background: linear-gradient(#cbd2c3, #eaf0e5);
+  color: #1b281d;
+  text-align: right;
+  font: 20px/1.4 var(--mono);
+  overflow: hidden;
+}
+.app-phone .dialread {
+  font-size: 14px;
+}
+.calcgrid,
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  padding: 6px;
+}
+.calcgrid button,
+.keypad button {
+  background: linear-gradient(#717782, #343940);
+  border-radius: 4px;
+  font: 14px/26px Arial;
+}
+.calcgrid button:nth-child(4n),
+.calcgrid button:last-child {
+  background: linear-gradient(#ffa54d, #c46b28);
+}
+.keypad {
+  grid-template-columns: repeat(3, 1fr);
+}
+.keypad button:last-child {
+  background: #329642;
+}
+.offmenu {
+  position: absolute;
+  inset: 0;
+  background: #141719;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px;
+}
+.offmenu button {
+  background: linear-gradient(#eb8b7c, #9f2a22);
+  border-radius: 5px;
+  padding: 5px;
+  font-size: 11px;
+}
+.offmenu button:last-child {
+  background: #40464e;
+}
+.volumehud {
+  position: absolute;
+  left: 23%;
+  top: 42%;
+  background: #101512cc;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 11px;
+}
+.model,
+.layer,
+.plate,
+.edge {
+  pointer-events: none;
+}
+.screen,
+.physicalhome,
+.physicalpower,
+.volume {
+  pointer-events: auto;
+}
+.glass {
+  background: linear-gradient(
+    125deg,
+    #3d4040 -12%,
+    #252729 14%,
+    #111315 42%,
+    #090a0c 75%,
+    #202223 110%
+  );
+}
+.glassshine {
+  background: linear-gradient(140deg, #c5d6f00d, transparent 36%);
+}
+.partside,
+.fixing,
+.stamping,
+.insetrail,
+.speakergrid,
+.smd {
+  position: absolute;
+}
+.fixing {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid #666c64;
+  background: radial-gradient(
+    #272b25 22%,
+    #d4d8d0 26%,
+    #878e83 66%,
+    #e8eae4 68%
+  );
+  box-shadow: 0 1px 1px #42473c;
+}
+.stamping {
+  inset: 21% 10% 20%;
+  border: 2px solid #7c8476;
+  border-radius: 9px;
+  box-shadow:
+    1px 1px 1px #e2e4de,
+    inset 1px 1px #c4c9be;
+}
+.insetrail {
+  right: 10%;
+  top: 12%;
+  bottom: 17%;
+  width: 12px;
+  border-inline: 2px solid #646c60;
+  background: repeating-linear-gradient(
+    0deg,
+    #696e63 0 10px,
+    #b7beb1 11px 20px
+  );
+}
+.speakergrid {
+  bottom: 3%;
+  right: 12%;
+  width: 40%;
+  height: 9px;
+  border-radius: 5px;
+  background: radial-gradient(#111 1px, #454b41 1.8px);
+  background-size: 3px 3px;
+}
+.frameplate {
+  background: linear-gradient(
+    118deg,
+    #c0c6ba,
+    #8e9788 25%,
+    #b6bcb0 46%,
+    #dbded5 72%,
+    #b5b9af
+  );
+}
+.smd {
+  width: 5px;
+  height: 3px;
+  background: linear-gradient(90deg, #b8b9a1 16%, #4a4639 20% 78%, #c0c1ab 80%);
+  box-shadow: 0 0.5px 0.5px #191d15;
+}
+.shield {
+  background: linear-gradient(110deg, #c7c8ba, #95968a 45%, #bcc0b5);
+  box-shadow:
+    inset 1px 1px 0 #e0e2d5,
+    inset -1px -1px #646959;
+}
+.shield:after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px dotted #70756a;
+  border-radius: 2px;
+}
+.frameanchor {
+  position: absolute;
+  left: 28%;
+  top: 50%;
+  width: 1px;
+  height: 1px;
+}
+.appgrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px 3px;
+  padding: 11px 5px;
+}
+.appicon {
+  margin: auto;
+}
+.dock {
+  justify-content: space-evenly;
+}
+.dock .appicon {
+  margin: 0;
+}
+.ico-calendar {
+  background: linear-gradient(
+    #b41e1e,
+    #eb5448 25%,
+    #e5e6df 28%,
+    #fff 42%,
+    #d5d7d3
+  );
+  font: 18px/1 Arial !important;
+  color: #272923 !important;
+  padding-top: 7px;
+  text-shadow: none;
+}
+.ico-photos {
+  background: linear-gradient(#93bada, #d1e7f4 55%, #b2c776);
+  font-size: 25px !important;
+}
+.ico-clock {
+  background: radial-gradient(circle, #f7f7ee 58%, #262a2b 62%, #101214);
+  color: #282c2d !important;
+  font-size: 23px !important;
+  text-shadow: none;
+}
+.ico-messages {
+  background: linear-gradient(#b5ec71, #85d744 45%, #32a719 50%, #4ab82e);
+  font-size: 0 !important;
+}
+.ico-messages:after {
+  content: "";
+  width: 22px;
+  height: 16px;
+  border-radius: 50%;
+  background: #f4fff0;
+  box-shadow: -4px 6px 0 -5px white;
+}
+.app-calendar,
+.app-messages,
+.app-clock {
+  background: #e4e7eb;
+  color: #28353d;
+}
+.calmonth,
+.photonav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  padding: 5px;
+}
+.calmonth button,
+.photonav button {
+  background: none;
+  color: inherit;
+  font-size: 17px;
+}
+.caldays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+}
+.caldays > * {
+  font-size: 9px;
+  line-height: 20px;
+  border: 1px solid #b6c0c7;
+  background: linear-gradient(#f7f7f6, #dce1e3);
+  color: #354450;
+}
+.caldays .picked {
+  background: #6896b6;
+  color: white;
+}
+.agenda {
+  font-size: 9px;
+  display: block;
+  padding: 10px;
+}
+.stopwatch {
+  text-align: center;
+  padding-top: 19px;
+}
+.stopwatch small,
+.stopwatch b {
+  display: block;
+}
+.stopwatch small {
+  font-size: 10px;
+}
+.stopwatch b {
+  font: 24px/2 var(--mono);
+}
+.stopwatch button {
+  background: linear-gradient(#758995, #475766);
+  border-radius: 5px;
+  font-size: 11px;
+  margin: 5px;
+  padding: 4px 12px;
+  color: white;
+}
+.photo {
+  display: block;
+  width: 100%;
+  height: 74%;
+  background: var(--wall) center/cover;
+}
+.photo1 {
+  background-size: 250%;
+  filter: sepia(0.65);
+}
+.photonav {
+  color: #fff;
+}
+.messages {
+  height: 68%;
+  overflow: auto;
+  padding: 8px;
+}
+.bubble {
+  font-size: 11px;
+  width: fit-content;
+  max-width: 90%;
+  margin: 4px 0 4px auto;
+  background: linear-gradient(#bfe992, #98cf76);
+  border: 1px solid #86b36c;
+  border-radius: 7px;
+  padding: 3px 6px;
+  overflow-wrap: anywhere;
+}
+.app-messages form {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  width: 100%;
+  gap: 3px;
+  padding: 5px;
+  background: #a3afbb;
+}
+.app-messages input {
+  min-width: 0;
+  flex: 1;
+  border-radius: 6px;
+  border: 1px solid #88939c;
+  background: #fff;
+  color: #27323c;
+  font-size: 10px;
+  padding: 3px;
+}
+.app-messages form button {
+  background: #547da3;
+  color: white;
+  border-radius: 4px;
+  font-size: 9px;
+}
+.screen .iosstatus {
+  color: #fff;
+}
+.volume,
+.physicalpower,
+.mute {
+  transform: translateZ(1.5px);
+}
+.volume {
+  transform: translateZ(1.5px) rotate(90deg);
+}
+.model.rear-facing .screen,
+.model.rear-facing .physicalhome {
+  pointer-events: none;
+}
