@@ -1,5 +1,7 @@
 # iPhone 4S · 交互拆解
 
+**[在线拆解 · Explore in browser](https://waiwai-debug.github.io/iphone-4s-3d/)**
+
 拖动一条时间轴，把一部可以滑动解锁的手机拆成零件，再把它装回去。
 
 ![完整拆解视图](preview.jpg)
